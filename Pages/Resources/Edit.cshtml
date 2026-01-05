@@ -1,0 +1,41 @@
+﻿@page
+@model ProiectArcade_LazarDaria_MagureanPatricia.Pages.Resources.EditModel
+
+@{
+    ViewData["Title"] = "Edit Resource";
+}
+
+<h1>Edit Resource</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <input type="hidden" asp-for="Resource.ID" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Resource.Code" class="control-label"></label>
+                <input asp-for="Resource.Code" class="form-control" />
+                <span asp-validation-for="Resource.Code" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Resource.ActivityID" class="control-label"></label>
+                <select asp-for="Resource.ActivityID"
+                        class="form-control"
+                        asp-items="ViewBag.ActivityID">
+                </select>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>

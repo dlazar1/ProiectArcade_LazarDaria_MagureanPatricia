@@ -1,0 +1,74 @@
+﻿@page
+@model ProiectArcade_LazarDaria_MagureanPatricia.Pages.Reservations.EditModel
+
+@{
+    ViewData["Title"] = "Edit Reservation";
+}
+
+<h1>Edit Reservation</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+
+        <!-- Mesaje de eroare -->
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <form method="post">
+
+            <!-- ID ascuns – OBLIGATORIU -->
+            <input type="hidden" asp-for="Reservation.ID" />
+
+            <div class="form-group">
+                <label asp-for="Reservation.ResourceID" class="control-label"></label>
+                <select asp-for="Reservation.ResourceID"
+                        class="form-control"
+                        asp-items="ViewBag.ResourceID">
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Reservation.Date" class="control-label"></label>
+                <input asp-for="Reservation.Date"
+                       type="date"
+                       class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Reservation.StartTime" class="control-label"></label>
+                <input asp-for="Reservation.StartTime"
+                       type="time"
+                       step="1800"
+                       class="form-control" />
+                <small class="form-text text-muted">
+                    Start time can be selected only in 30-minute intervals.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Reservation.DurationMinutes" class="control-label"></label>
+                <input asp-for="Reservation.DurationMinutes"
+                       type="number"
+                       min="30"
+                       max="120"
+                       step="30"
+                       class="form-control" />
+                <small class="form-text text-muted">
+                    Duration must be between 30 and 120 minutes (multiples of 30).
+                </small>
+            </div>
+
+            <div class="form-group mt-3">
+                <input type="submit"
+                       value="Save"
+                       class="btn btn-primary" />
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>

@@ -1,7 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -22,15 +19,14 @@ namespace ProiectArcade_LazarDaria_MagureanPatricia.Pages.Resources
         [BindProperty]
         public Resource Resource { get; set; }
 
-        public async Task<IActionResult> OnGetAsync(int? id)
+        public IActionResult OnGet(int? id)
         {
             if (id == null)
             {
                 return NotFound();
             }
 
-            Resource = await _context.Resource
-                .FirstOrDefaultAsync(m => m.ID == id);
+            Resource = _context.Resource.FirstOrDefault(r => r.ID == id);
 
             if (Resource == null)
             {
@@ -41,31 +37,10 @@ namespace ProiectArcade_LazarDaria_MagureanPatricia.Pages.Resources
             return Page();
         }
 
-        public async Task<IActionResult> OnPostAsync()
+        public IActionResult OnPost()
         {
-            if (!ModelState.IsValid)
-            {
-                ViewData["ActivityID"] = new SelectList(_context.Activity, "ID", "Name");
-                return Page();
-            }
-
             _context.Attach(Resource).State = EntityState.Modified;
-
-            try
-            {
-                await _context.SaveChangesAsync();
-            }
-            catch (DbUpdateConcurrencyException)
-            {
-                if (!_context.Resource.Any(e => e.ID == Resource.ID))
-                {
-                    return NotFound();
-                }
-                else
-                {
-                    throw;
-                }
-            }
+            _context.SaveChanges();
 
             return RedirectToPage("./Index");
         }

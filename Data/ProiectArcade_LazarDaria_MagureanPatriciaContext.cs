@@ -16,7 +16,9 @@ namespace ProiectArcade_LazarDaria_MagureanPatricia.Data
 
         public DbSet<Activity> Activity { get; set; }
         public DbSet<Resource> Resource { get; set; }
+        public DbSet<Reservation> Reservation { get; set; }
+        public DbSet<Schedule> Schedule { get; set; }
 
-
+        public DbSet<Price> Price { get; set; }
     }
 }

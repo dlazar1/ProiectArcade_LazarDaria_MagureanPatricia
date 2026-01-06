@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -12,9 +10,9 @@ namespace ProiectArcade_LazarDaria_MagureanPatricia.Pages.Resources
 {
     public class DetailsModel : PageModel
     {
-        private readonly ProiectArcade_LazarDaria_MagureanPatricia.Data.ProiectArcade_LazarDaria_MagureanPatriciaContext _context;
+        private readonly ProiectArcade_LazarDaria_MagureanPatriciaContext _context;
 
-        public DetailsModel(ProiectArcade_LazarDaria_MagureanPatricia.Data.ProiectArcade_LazarDaria_MagureanPatriciaContext context)
+        public DetailsModel(ProiectArcade_LazarDaria_MagureanPatriciaContext context)
         {
             _context = context;
         }
@@ -28,15 +26,15 @@ namespace ProiectArcade_LazarDaria_MagureanPatricia.Pages.Resources
                 return NotFound();
             }
 
-            var resource = await _context.Resource.FirstOrDefaultAsync(m => m.ID == id);
-            if (resource == null)
+            Resource = await _context.Resource
+                .Include(r => r.Activity)
+                .FirstOrDefaultAsync(m => m.ID == id);
+
+            if (Resource == null)
             {
                 return NotFound();
             }
-            else
-            {
-                Resource = resource;
-            }
+
             return Page();
         }
     }

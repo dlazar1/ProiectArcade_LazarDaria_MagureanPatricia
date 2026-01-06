@@ -91,7 +91,7 @@ namespace ProiectArcade_LazarDaria_MagureanPatricia.Pages.Reservations
                 }
             }
 
-            // 5️⃣ Salvare
+            Reservation.UserEmail = User.Identity.Name;
             _context.Reservation.Add(Reservation);
             _context.SaveChanges();
 

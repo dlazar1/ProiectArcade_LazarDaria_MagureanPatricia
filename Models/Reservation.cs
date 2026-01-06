@@ -23,5 +23,8 @@ namespace ProiectArcade_LazarDaria_MagureanPatricia.Models
         [Range(30, 120, ErrorMessage = "Duration must be between 30 and 120 minutes")]
         [Display(Name = "Duration (minutes)")]
         public int DurationMinutes { get; set; }
+        [Required]
+        public string UserEmail { get; set; }
+
     }
 }

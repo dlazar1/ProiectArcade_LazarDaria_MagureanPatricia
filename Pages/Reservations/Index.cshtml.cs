@@ -23,10 +23,20 @@ namespace ProiectArcade_LazarDaria_MagureanPatricia.Pages.Reservations
 
         public async Task OnGetAsync()
         {
-            Reservation = await _context.Reservation
-            .Include(r => r.Resource)
-            .ToListAsync();
-
+            if (User.Identity.Name == "admin@gmail.com")
+            {
+                Reservation = await _context.Reservation
+                    .Include(r => r.Resource)
+                    .ToListAsync();
+            }
+            else
+            {
+                Reservation = await _context.Reservation
+                    .Include(r => r.Resource)
+                    .Where(r => r.UserEmail == User.Identity.Name)
+                    .ToListAsync();
+            }
         }
+
     }
 }

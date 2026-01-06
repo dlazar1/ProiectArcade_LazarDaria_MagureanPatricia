@@ -7,9 +7,12 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using ProiectArcade_LazarDaria_MagureanPatricia.Data;
 using ProiectArcade_LazarDaria_MagureanPatricia.Models;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace ProiectArcade_LazarDaria_MagureanPatricia.Pages.Resources
 {
+    [Authorize(Roles = "Admin")]
     public class DeleteModel : PageModel
     {
         private readonly ProiectArcade_LazarDaria_MagureanPatricia.Data.ProiectArcade_LazarDaria_MagureanPatriciaContext _context;

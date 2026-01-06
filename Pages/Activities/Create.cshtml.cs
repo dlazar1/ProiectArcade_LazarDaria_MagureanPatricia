@@ -7,9 +7,15 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using ProiectArcade_LazarDaria_MagureanPatricia.Data;
 using ProiectArcade_LazarDaria_MagureanPatricia.Models;
+using Microsoft.AspNetCore.Authorization;
+
+
+
+
 
 namespace ProiectArcade_LazarDaria_MagureanPatricia.Pages.Activities
 {
+    [Authorize(Roles = "Admin")]
     public class CreateModel : PageModel
     {
         private readonly ProiectArcade_LazarDaria_MagureanPatricia.Data.ProiectArcade_LazarDaria_MagureanPatriciaContext _context;

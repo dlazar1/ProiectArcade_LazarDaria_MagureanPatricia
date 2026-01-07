@@ -1,0 +1,43 @@
+﻿@page
+@model ProiectArcade_LazarDaria_MagureanPatricia.Pages.Prices.CreateModel
+
+@{
+    ViewData["Title"] = "Create Price";
+}
+
+<h1>Create Price</h1>
+
+<form method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="Price.ActivityID" class="control-label"></label>
+        <select asp-for="Price.ActivityID"
+                asp-items="ViewBag.ActivityID"
+                class="form-control">
+        </select>
+        <span asp-validation-for="Price.ActivityID" class="text-danger"></span>
+    </div>
+
+
+
+    <div class="form-group">
+        <label asp-for="Price.PricePerHour" class="control-label"></label>
+        <input asp-for="Price.PricePerHour"
+               type="number"
+               step="0.01"
+               class="form-control" />
+        <span asp-validation-for="Price.PricePerHour" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <input type="submit" value="Create" class="btn btn-primary" />
+        <a asp-page="./Index" class="btn btn-secondary">Back</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

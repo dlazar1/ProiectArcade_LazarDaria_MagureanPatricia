@@ -23,33 +23,32 @@
                             <a class="nav-link text-dark" asp-page="/Index">Home</a>
                         </li>
 
-                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/Schedules/Index">Schedule</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/Prices/Index">Prices</a>
+                        </li>
+
+                        @if (User.Identity.IsAuthenticated)
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-dark" asp-page="/Reservations/Index">
-                                    Reservations
-                                </a>
+                                <a class="nav-link text-dark" asp-page="/Reservations/Index">Reservations</a>
                             </li>
 
                             @if (User.IsInRole("Admin"))
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-page="/Activities/Index">
-                                        Activities
-                                    </a>
+                                    <a class="nav-link text-dark" asp-page="/Activities/Index">Activities</a>
                                 </li>
                                 <li class="nav-item">
-                                    <a class="nav-link text-dark" asp-page="/Resources/Index">
-                                        Resources
-                                    </a>
+                                    <a class="nav-link text-dark" asp-page="/Resources/Index">Resources</a>
                                 </li>
                             }
                         }
-
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-page="/Privacy">Privacy</a>
-                        </li>
                     </ul>
+
                     <ul class="navbar-nav">
                         @if (!User.Identity.IsAuthenticated)
                         {
@@ -102,4 +101,4 @@
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>
-</html>
+</html> 

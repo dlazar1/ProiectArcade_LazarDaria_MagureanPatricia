@@ -33,6 +33,8 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AllowAnonymousToPage("/Resources/Details");
 
     options.Conventions.AuthorizeFolder("/Reservations");
+
+    
 });
 
 

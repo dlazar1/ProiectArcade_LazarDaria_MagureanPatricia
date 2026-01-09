@@ -32,14 +32,13 @@ namespace ProiectArcade_LazarDaria_MagureanPatricia.Pages.Reservations
             ViewData["ResourceID"] =
                 new SelectList(_context.Resource, "ID", "Code");
 
-            // 1️⃣ Nu în trecut
+            
             if (Reservation.Date < DateTime.Today)
             {
                 ModelState.AddModelError("", "You cannot make a reservation in the past.");
                 return Page();
             }
 
-            // 2️⃣ Determinare zi
             string dayType =
                 Reservation.Date.DayOfWeek == DayOfWeek.Saturday ||
                 Reservation.Date.DayOfWeek == DayOfWeek.Sunday
@@ -58,7 +57,6 @@ namespace ProiectArcade_LazarDaria_MagureanPatricia.Pages.Reservations
             var endTime = Reservation.StartTime
                 .Add(TimeSpan.FromMinutes(Reservation.DurationMinutes));
 
-            // 3️⃣ Validare program
             if (Reservation.StartTime < schedule.OpenTime ||
                 endTime > schedule.CloseTime)
             {
@@ -67,7 +65,6 @@ namespace ProiectArcade_LazarDaria_MagureanPatricia.Pages.Reservations
                 return Page();
             }
 
-            // 4️⃣ OVERLAP – CORECT (fără LINQ TimeSpan.Add)
             var sameDayReservations = _context.Reservation
                 .Where(r =>
                     r.ResourceID == Reservation.ResourceID &&
